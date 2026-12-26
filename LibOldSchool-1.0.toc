@@ -1,0 +1,11 @@
+## Interface: 11509, 16001, 20506, 38002, 50504, 120100, 120105
+## Title: LibOldSchool-1.0
+## Notes: One set of colours for the spell schools, for every addon that uses it.
+## IconTexture: Interface\Icons\Spell_Nature_ElementalPrecision_1
+## Author: Langmans
+## Version: @project-version@
+## Category: Library
+## X-License: MIT
+
+Libs\LibStub\LibStub.lua
+lib.xml

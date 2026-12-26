@@ -212,17 +212,16 @@ function Colors:Blend(text, first, second)
     if not from or not to then return end
     local _, count = text:gsub(LETTER, "")
     local at = -1
-    return (
-        text:gsub(LETTER, function(letter)
-            at = at + 1
-            local part = at / math.max(1, count - 1)
-            local color = "|cff"
-            for index = 1, 3 do
-                color = color .. ("%02x"):format(math.floor(255 * (from[index] + (to[index] - from[index]) * part)))
-            end
-            return color .. letter .. "|r"
-        end)
-    )
+    local colored = text:gsub(LETTER, function(letter)
+        at = at + 1
+        local part = at / math.max(1, count - 1)
+        local color = "|cff"
+        for index = 1, 3 do
+            color = color .. ("%02x"):format(math.floor(255 * (from[index] + (to[index] - from[index]) * part)))
+        end
+        return color .. letter .. "|r"
+    end)
+    return colored
 end
 
 ---A group for AceConfig: a colour for each school, a reset, and the switch for colours of its own.
